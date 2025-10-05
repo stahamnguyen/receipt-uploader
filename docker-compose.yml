@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  receipt-uploader:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: receipt-uploader
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - LOG_LEVEL=info
+      - STORAGE_BASE_PATH=/app/data/receipts
+      - USERS_FILE_PATH=/app/data/users/users.json
+    volumes:
+      # Persist data between container restarts
+      - receipt-data:/app/data
+      - receipt-logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  receipt-data:
+    driver: local
+  receipt-logs:
+    driver: local

@@ -1,0 +1,29 @@
+# Ignore build artifacts
+bin/
+*.out
+coverage.out
+
+# Ignore data directories
+data/
+logs/
+
+# Ignore Git
+.git/
+.gitignore
+
+# Ignore documentation
+*.md
+!README.md
+
+# Ignore test files
+*_test.go
+testdata/
+
+# Ignore examples
+examples/
+
+# Ignore IDE
+.vscode/
+.idea/
+*.swp
+*.swo
